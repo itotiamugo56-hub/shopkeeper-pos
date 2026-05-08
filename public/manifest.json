@@ -1,0 +1,69 @@
+{
+  "name": "ShopKeeper POS",
+  "short_name": "ShopKeeper",
+  "description": "Offline-first point of sale system for retail stores. Complete inventory management, sales tracking, and thermal receipt printing.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0F172A",
+  "background_color": "#0F172A",
+  "categories": ["business", "finance", "productivity", "retail"],
+  "icons": [
+    {
+      "src": "/icons/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/pos-register.png",
+      "sizes": "1280x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "POS Register - Quick checkout"
+    },
+    {
+      "src": "/screenshots/inventory.png",
+      "sizes": "1280x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Inventory Management"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Sale",
+      "short_name": "POS",
+      "description": "Start a new transaction",
+      "url": "/?action=pos",
+      "icons": [{ "src": "/icons/512.png", "sizes": "512x512" }]
+    },
+    {
+      "name": "Inventory",
+      "short_name": "Stock",
+      "description": "Check and adjust stock",
+      "url": "/?action=inventory",
+      "icons": [{ "src": "/icons/512.png", "sizes": "512x512" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "display_override": ["window-controls-overlay", "standalone"]
+}

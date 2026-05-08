@@ -1,0 +1,6 @@
+# Allow all crawlers for ShopKeeper POS
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://shopkeeper.app/sitemap.xml

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;">
+  
+  <!-- Primary Meta Tags -->
+  <title>ShopKeeper POS | Offline-First Point of Sale</title>
+  <meta name="title" content="ShopKeeper POS - Complete Retail Management">
+  <meta name="description" content="Professional offline-first POS system with inventory management, thermal printing, and sales analytics. No internet required.">
+  <meta name="keywords" content="POS, point of sale, inventory management, retail software, offline POS, cash register">
+  <meta name="author" content="ShopKeeper Systems">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="color-scheme" content="dark">
+  
+  <!-- App Icons - Multiple sizes for all platforms -->
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/icons/icon-64.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="/icons/icon-128.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="/icons/icon-256.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png">
+  <link rel="apple-touch-icon" sizes="1024x1024" href="/icons/1024.png">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+  
+  <!-- Platform Specific -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ShopKeeper">
+  <meta name="msapplication-TileColor" content="#0F172A">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ShopKeeper POS">
+  <meta property="og:description" content="Offline-first point of sale system">
+  <meta property="og:image" content="/icons/1024.png">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ShopKeeper POS">
+  <meta name="twitter:description" content="Complete retail management system">
+  <meta name="twitter:image" content="/icons/512.png">
+  
+  <!-- Preload critical assets -->
+  <link rel="preload" as="style" href="/src/index.css">
+  <link rel="preload" as="image" href="/icons/512.png">
+</head>
+<body>
+  <!-- Splash Screen - Visible for minimum 3 seconds -->
+  <div id="splash-screen" style="
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #0F172A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease-out;
+  ">
+    <div style="text-align: center; animation: fadeInUp 0.6s ease-out;">
+      <!-- App Icon -->
+      <img 
+        src="/icons/512.png" 
+        alt="ShopKeeper POS" 
+        style="width: 120px; height: 120px; border-radius: 24px; margin-bottom: 2rem; box-shadow: 0 20px 40px rgba(0,0,0,0.3);"
+      >
+      
+      <!-- App Name -->
+      <h1 style="
+        font-size: 2rem;
+        font-weight: bold;
+        color: #F8FAFC;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+      ">ShopKeeper</h1>
+      
+      <!-- Tagline -->
+      <p style="
+        font-size: 0.875rem;
+        color: #94A3B8;
+        margin-bottom: 2rem;
+      ">Offline-First Point of Sale</p>
+      
+      <!-- Loading Spinner -->
+      <div style="
+        width: 40px;
+        height: 40px;
+        margin: 0 auto;
+        border: 3px solid #334155;
+        border-top-color: #10B981;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      "></div>
+      
+      <!-- Loading Text -->
+      <p style="
+        font-size: 0.75rem;
+        color: #475569;
+        margin-top: 1rem;
+      ">Loading workspace...</p>
+    </div>
+  </div>
+
+  <div id="root"></div>
+  
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    
+    /* Hide splash screen after fade out */
+    .splash-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    /* Font smoothing for better readability */
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+  
+  <script>
+    // Ensure splash screen shows for minimum 3 seconds
+    (function() {
+      const splash = document.getElementById('splash-screen');
+      const startTime = Date.now();
+      const MIN_DISPLAY_MS = 3000;
+      
+      function hideSplash() {
+        const elapsed = Date.now() - startTime;
+        const remaining = MIN_DISPLAY_MS - elapsed;
+        
+        if (remaining > 0) {
+          setTimeout(() => hideSplash(), remaining);
+          return;
+        }
+        
+        splash.classList.add('splash-hidden');
+        setTimeout(() => {
+          splash.style.display = 'none';
+        }, 500);
+      }
+      
+      // Wait for React to mount, then hide splash
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          setTimeout(hideSplash, 100);
+        });
+      } else {
+        setTimeout(hideSplash, 100);
+      }
+    })();
+  </script>
+  
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
